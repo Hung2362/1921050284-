@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "ExamDemoMVC/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Tools": "11.0.1"
+        },
+        "runtime": {
+          "ExamDemoMVC.dll": {}
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Tools/11.0.1": {
+        "runtime": {
+          "lib/net10.0/EFCore.Tools.dll": {
+            "assemblyVersion": "11.0.1.0",
+            "fileVersion": "11.0.126.57004"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ExamDemoMVC/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.EntityFrameworkCore.Tools/11.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cCtWw43J0elwnAKvz/s5y0qRretXSV0Imxp+w1Lo0uaVKZc/Lg61ZUyha8N3xMU+aRToEPpgDKq0AmPSG9U8OA==",
+      "path": "microsoft.entityframeworkcore.tools/11.0.1",
+      "hashPath": "microsoft.entityframeworkcore.tools.11.0.1.nupkg.sha512"
+    }
+  }
+}
