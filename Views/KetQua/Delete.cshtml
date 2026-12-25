@@ -1,0 +1,41 @@
+@model ExamDemoMVC.Models.KetQuaChuanDauRa
+
+@{
+    ViewData["Title"] = "Xóa kết quả";
+}
+
+<section class="page-card">
+    <p class="eyebrow mb-1">XÁC NHẬN THAO TÁC</p>
+    <h1 class="page-title">Xóa kết quả thi</h1>
+    <p>Bạn có chắc muốn xóa kết quả chuẩn đầu ra này không?</p>
+
+    <dl class="detail-list">
+        <dt>Mã sinh viên</dt>
+        <dd>@Model.SinhVien.MaSinhVien</dd>
+        <dt>Họ và tên</dt>
+        <dd>@Model.SinhVien.HoTen</dd>
+        <dt>Chuẩn đầu ra</dt>
+        <dd>@Model.TenChuanDauRa</dd>
+        <dt>Điểm thi / Điểm đạt</dt>
+        <dd>@Model.Diem.ToString("0.00") / @Model.DiemDat.ToString("0.00")</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.Dat)
+            {
+                <span class="status-badge status-badge-pass">Đạt</span>
+            }
+            else
+            {
+                <span class="status-badge status-badge-fail">Chưa đạt</span>
+            }
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash3-fill me-1" aria-hidden="true"></i>Xóa kết quả
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</section>

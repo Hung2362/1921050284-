@@ -1,4 +1,5 @@
 using ExamDemoMVC.Data;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +24,31 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception exception) when (
+        exception is SqlException
+        || (exception is DbUpdateException && exception.GetBaseException() is SqlException))
+    {
+        app.Logger.LogError(exception, "A database operation failed for the current request.");
+
+        if (context.Response.HasStarted)
+        {
+            throw;
+        }
+
+        context.Response.Clear();
+        context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        context.Response.ContentType = "text/plain; charset=utf-8";
+        await context.Response.WriteAsync(
+            "Không thể truy cập cơ sở dữ liệu ExamChuanDauRa. Hãy kiểm tra SQL Server Docker và áp dụng migration bằng lệnh `dotnet ef database update`.");
+    }
+});
 
 app.UseAuthorization();
 

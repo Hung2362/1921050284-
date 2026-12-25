@@ -1,0 +1,34 @@
+@model ExamDemoMVC.Models.SinhVienInputViewModel
+
+@{
+    ViewData["Title"] = "Thêm sinh viên";
+}
+
+<section class="page-card">
+    <p class="eyebrow mb-1">HỒ SƠ SINH VIÊN</p>
+    <h1 class="page-title">Thêm sinh viên</h1>
+    <p class="text-muted mb-4">Nhập thông tin sinh viên dự thi chuẩn đầu ra CNTT HUMG.</p>
+
+    <form asp-action="Create" method="post" class="form-card">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="MaSinhVien" class="form-label"></label>
+            <input asp-for="MaSinhVien" class="form-control" autocomplete="off" />
+            <span asp-validation-for="MaSinhVien" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="HoTen" class="form-label"></label>
+            <input asp-for="HoTen" class="form-control" autocomplete="name" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1" aria-hidden="true"></i>Lưu sinh viên
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

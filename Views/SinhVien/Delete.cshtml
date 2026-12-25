@@ -1,0 +1,34 @@
+@model ExamDemoMVC.Models.SinhVien
+
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+    var ketQuaCount = (int)(ViewData["KetQuaCount"] ?? 0);
+}
+
+<section class="page-card">
+    <p class="eyebrow mb-1">XÁC NHẬN THAO TÁC</p>
+    <h1 class="page-title">Xóa sinh viên</h1>
+    <p>Bạn có chắc muốn xóa hồ sơ sinh viên này không?</p>
+
+    @if (ketQuaCount > 0)
+    {
+        <div class="alert alert-warning">
+            Thao tác này cũng xóa @ketQuaCount kết quả chuẩn đầu ra đang liên kết với sinh viên.
+        </div>
+    }
+
+    <dl class="detail-list">
+        <dt>Mã sinh viên</dt>
+        <dd>@Model.MaSinhVien</dd>
+        <dt>Họ và tên</dt>
+        <dd>@Model.HoTen</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash3-fill me-1" aria-hidden="true"></i>Xóa sinh viên
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</section>
